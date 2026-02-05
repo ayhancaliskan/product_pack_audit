@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="sale_order_form_quote" model="ir.ui.view">
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_management.sale_order_form_quote"/>
+        <field name="arch" type="xml">
+            <field name="sale_order_template_id" position="after">
+                <field name="hide_product_pack_component" widget="boolean_toggle"
+                       readonly="state in ['sale','cancel']"/>
+            </field>
+        </field>
+    </record>
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/list//field[@name='product_uom_qty']" position="before">
+                <field name="pack_parent_line_id" invisible="1"/>
+                <field name="hide_product_pack_component" invisible="not pack_parent_line_id" widget="boolean_toggle"
+                       readonly="parent.state in ['sale','cancel']"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
